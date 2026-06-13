@@ -1,0 +1,11 @@
+{
+  "name": "cloud-terminal",
+  "version": "0.0.1",
+  "private": true,
+  "description": "电脑与手机同步的远程终端：桌面多标签终端 App + 云端中继 + 手机镜像",
+  "scripts": {
+    "relay": "node relay/server.js",
+    "desktop": "cd desktop && npm start",
+    "rebuild": "cd desktop && npm run rebuild"
+  }
+}

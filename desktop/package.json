@@ -1,0 +1,19 @@
+{
+  "name": "ct-desktop",
+  "version": "0.0.1",
+  "type": "module",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "rebuild": "electron-rebuild -f -w node-pty"
+  },
+  "dependencies": {
+    "node-pty": "^1.0.0",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "@electron/rebuild": "^3.7.0"
+  }
+}

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>Cloud Terminal · 手机端</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xterm/xterm@5.5.0/css/xterm.css" />
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { margin: 0; height: 100%; background: #1e1e1e; color: #ddd;
+      font: 14px -apple-system, "Segoe UI", sans-serif; overflow: hidden; }
+    #login { position: absolute; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 12px; padding: 24px; }
+    #login input { padding: 12px; width: 100%; max-width: 320px; border-radius: 8px;
+      border: 1px solid #444; background: #2a2a2a; color: #fff; font-size: 16px; }
+    #login button { padding: 12px 24px; border: none; border-radius: 8px;
+      background: #0e639c; color: #fff; font-size: 16px; }
+    #app { display: none; flex-direction: column; height: 100%; }
+    .view { flex: 1; display: none; flex-direction: column; min-height: 0; }
+    .view.active { display: flex; }
+    /* 终端视图 */
+    #top { display: flex; align-items: center; gap: 6px; padding: 8px;
+      background: #252526; border-bottom: 1px solid #333; overflow-x: auto; }
+    #top .s { color: #888; font-size: 12px; white-space: nowrap; }
+    .sess { padding: 6px 12px; background: #2d2d2d; border-radius: 16px;
+      white-space: nowrap; font-size: 13px; }
+    .sess.active { background: #0e639c; color: #fff; }
+    #term { flex: 1; overflow: hidden; padding: 4px; }
+    #keys { display: flex; gap: 6px; padding: 8px; background: #252526;
+      border-top: 1px solid #333; overflow-x: auto; }
+    #keys button { padding: 8px 12px; min-width: 44px; border: none; border-radius: 8px;
+      background: #3a3a3a; color: #ddd; font-size: 14px; white-space: nowrap; }
+    #keys button.on { background: #0e639c; color: #fff; }
+    /* 浏览器视图 */
+    #bnav { display: flex; align-items: center; gap: 6px; padding: 8px;
+      background: #252526; border-bottom: 1px solid #333; }
+    #bnav button { padding: 6px 10px; border: none; border-radius: 6px; background: #3a3a3a; color: #ddd; }
+    #addr { flex: 1; font-size: 12px; color: #888; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #manual { display: flex; gap: 8px; padding: 12px 12px 0; }
+    #manual input { flex: 1; padding: 10px; border-radius: 8px; border: 1px solid #444;
+      background: #2a2a2a; color: #fff; font-size: 16px; }
+    #manual button { padding: 10px 16px; border: none; border-radius: 8px; background: #0e639c; color: #fff; }
+    #tunlist { padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+    .tun { display: flex; justify-content: space-between; align-items: center; padding: 12px;
+      background: #2d2d2d; border-radius: 10px; }
+    .tun b { color: #4ec9b0; }
+    .tun button { padding: 8px 16px; border: none; border-radius: 8px; background: #0e639c; color: #fff; }
+    #frame { flex: 1; border: 0; width: 100%; background: #fff; display: none; }
+    #empty { color: #888; padding: 24px; text-align: center; }
+    /* 底部 tab */
+    #nav { display: flex; background: #252526; border-top: 1px solid #333; }
+    #nav .t { flex: 1; text-align: center; padding: 12px; color: #888; font-size: 13px; }
+    #nav .t.active { color: #4ec9b0; }
+  </style>
+</head>
+<body>
+  <div id="login">
+    <h2>☁ Cloud Terminal</h2>
+    <p style="color:#888;margin:0">输入与电脑相同的账号 token 登录</p>
+    <input id="token" placeholder="账号 token（如 demo）" autocapitalize="off" autocorrect="off" />
+    <button id="go">登录</button>
+  </div>
+
+  <div id="app">
+    <!-- 终端视图 -->
+    <div class="view active" id="view-term">
+      <div id="top"><span class="s">连接中…</span></div>
+      <div id="term"></div>
+      <div id="keys"></div>
+    </div>
+    <!-- 浏览器视图 -->
+    <div class="view" id="view-browser">
+      <div id="bnav">
+        <button id="bback">‹ 列表</button>
+        <span id="addr">本地服务</span>
+        <button id="breload">⟳</button>
+      </div>
+      <div id="manual">
+        <input id="mport" type="number" inputmode="numeric" placeholder="输入端口，如 3000" />
+        <button id="mopen">打开</button>
+      </div>
+      <div id="tunlist"></div>
+      <div id="empty">下方可手动输入端口；电脑端启动 dev server（如 npm run dev）后也会自动出现在这里</div>
+      <iframe id="frame"></iframe>
+    </div>
+    <!-- 底部 tab -->
+    <div id="nav">
+      <div class="t active" data-v="term">▣ 终端</div>
+      <div class="t" data-v="browser">🌐 浏览器</div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@xterm/xterm@5.5.0/lib/xterm.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@xterm/addon-fit@0.10.0/lib/addon-fit.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
