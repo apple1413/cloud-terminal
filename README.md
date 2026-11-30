@@ -6,6 +6,8 @@
 
 中文说明见 [下方](#中文).
 
+![Cloud Terminal desktop running Claude Code](docs/images/cloud-terminal-desktop.png)
+
 ---
 
 ## The problem / 痛点
